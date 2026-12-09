@@ -1,0 +1,6 @@
+{
+  "note": "把本文件改名为 config.json 并填入自己的值；也可以全部用环境变量（Actions 里用 Secrets/Variables）。",
+  "pushplus_token": "你的 PushPlus token（在 pushplus.plus 登录后复制）",
+  "ghpages_base": "https://你的用户名.github.io/仓库名",
+  "push_topic": "（可选）PushPlus 群组编码，不用就留空"
+}

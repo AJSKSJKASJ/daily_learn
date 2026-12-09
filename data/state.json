@@ -2,11 +2,13 @@
   "hack": [
     "hack-oil",
     "hack-shoes",
-    "hack-scale"
+    "hack-scale",
+    "hack-dry"
   ],
   "self": [
     "self-posture",
     "self-20-20",
-    "self-stand"
+    "self-stand",
+    "self-night"
   ]
 }

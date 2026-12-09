@@ -493,9 +493,9 @@ def main():
 
     if not args.no_push:
         title, md = build_push_text(date, day_idx, data)
-        base = os.environ.get("GHPAGES_BASE", "").strip().rstrip("/")
+                base = os.environ.get("GHPAGES_BASE", "").strip().rstrip("/")
         if base:
-           md += f"\n\n📄 点开今天的推送：{base}/"
+            md += f"\n\n📄 全文：{base}/daily/{date.date().isoformat()}.html"
         push(title, md, log)
 
     log("✔ 完成")

@@ -1,0 +1,51 @@
+name: daily-push
+
+on:
+  schedule:
+    # 北京时间每天 07:30（UTC 前一天 23:30）。GitHub cron 通常延迟 5–15 分钟。
+    - cron: "30 23 * * *"
+  workflow_dispatch: {}   # 手动触发，方便测试
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-push
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate today's page
+        env:
+          PUSH_API: ${{ secrets.PUSH_API }}
+          GHPAGES_BASE: ${{ vars.GHPAGES_BASE }}
+        run: python daily_push.py --out docs
+
+      - name: Commit generated pages
+        run: |
+          git config user.name "daily-push-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: daily page $(date -u +%F)"
+            git push
+          fi
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          publish_branch: gh-pages
+          keep_files: true

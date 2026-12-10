@@ -9,6 +9,10 @@
     "self-posture",
     "self-20-20",
     "self-stand",
-    "self-night"
+    "self-night",
+    "self-neck"
+  ],
+  "safety": [
+    "safe-choke"
   ]
 }

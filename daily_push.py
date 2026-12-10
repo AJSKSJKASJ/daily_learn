@@ -374,6 +374,9 @@ a{text-decoration:none}footer{text-align:center;color:#8fa0b8;font-size:11px;mar
 <div class="cards" id="cards"><!-- daily-cards --></div><footer>内容仅供参考，不构成医疗或法律意见</footer></div></body></html>""",
                    encoding="utf-8")
     html = p.read_text(encoding="utf-8")
+    # 同一日期只保留一张卡片：先移除旧的（重跑/换选题时不会越叠越多）
+    html = re.sub(r'<a class="card" href="daily/%s\.html">.*?</a>\s*'
+                  % re.escape(date.isoformat()), "", html, flags=re.S)
     if card in html:
         log("  索引里已有今日卡片，跳过")
         return
@@ -474,7 +477,11 @@ def main():
     html = render(day_idx, date.date(), data, log)
     page = out_dir / "daily" / f"{date.date().isoformat()}.html"
     page.write_text(html, encoding="utf-8")
-    log(f"  写入 {page.relative_to(ROOT)}  ({len(html)/1024:.1f} KB)")
+    try:
+        shown = page.relative_to(ROOT)
+    except ValueError:
+        shown = page
+    log(f"  写入 {shown}  ({len(html)/1024:.1f} KB)")
 
     record = {
         "date": date.date().isoformat(), "weekday": WEEKDAYS[day_idx],
@@ -493,7 +500,7 @@ def main():
 
     if not args.no_push:
         title, md = build_push_text(date, day_idx, data)
-                base = os.environ.get("GHPAGES_BASE", "").strip().rstrip("/")
+        base = os.environ.get("GHPAGES_BASE", "").strip().rstrip("/")
         if base:
             md += f"\n\n📄 全文：{base}/daily/{date.date().isoformat()}.html"
         push(title, md, log)

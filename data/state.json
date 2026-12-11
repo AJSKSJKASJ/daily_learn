@@ -11,10 +11,14 @@
     "self-stand",
     "self-night",
     "self-neck",
-    "self-wrist"
+    "self-wrist",
+    "self-water"
   ],
   "safety": [
     "safe-choke",
     "safe-extinguisher"
+  ],
+  "friday": [
+    "friday-hotel"
   ]
 }

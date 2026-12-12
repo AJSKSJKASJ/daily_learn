@@ -354,13 +354,7 @@ def render(day_idx, date, data, log):
     return html
 
 
-def update_index(out_dir, date, day_idx, title, theme_id, log):
-    p = out_dir / "index.html"
-    card = (f'<a class="card" href="daily/{date.isoformat()}.html">'
-            f'<div class="d">{date.strftime("%m.%d")} {WEEKDAYS[day_idx]}</div>'
-            f'<div class="t">{title}</div><div class="m">{"阅读全文 →"}</div></a>')
-    if not p.exists():
-        p.write_text("""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+INDEX_TPL = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>工科生自救 · 每日一条</title>
 <style>body{margin:0;font-family:"Noto Serif SC","Songti SC",SimSun,serif;background:linear-gradient(160deg,#e3ebf7,#f2f6fc);color:#22304a;line-height:1.8}
 .wrap{max-width:680px;margin:0 auto;padding:48px 22px 70px}h1{font-size:26px;letter-spacing:.08em;text-align:center}
@@ -369,18 +363,67 @@ p.sub{text-align:center;color:#5c6f8c;font-size:13px;letter-spacing:.12em;margin
 border-radius:22px;padding:20px 22px;text-decoration:none;color:inherit;backdrop-filter:blur(14px);
 box-shadow:0 12px 28px rgba(46,80,132,.14)}.card .d{font-size:11px;letter-spacing:.18em;color:#5c6f8c}
 .card .t{font-size:18px;font-weight:700;margin:6px 0 4px;letter-spacing:.04em}.card .m{font-size:12px;color:#3c5f95}
-a{text-decoration:none}footer{text-align:center;color:#8fa0b8;font-size:11px;margin-top:34px;letter-spacing:.1em}</style></head>
+a{text-decoration:none}footer{text-align:center;color:#8fa0b8;font-size:11px;margin-top:34px;letter-spacing:.1em}
+.miss{color:#8a6b3f;background:#fff8e6;border:1px dashed #e0c690;border-radius:14px;padding:14px 18px;font-size:14px;margin:0 0 18px}</style></head>
 <body><div class="wrap"><h1>工科生自救 · 每日一条</h1><p class="sub">每天一小步，别等身体报警</p>
-<div class="cards" id="cards"><!-- daily-cards --></div><footer>内容仅供参考，不构成医疗或法律意见</footer></div></body></html>""",
-                   encoding="utf-8")
+<div class="cards" id="cards"><!-- daily-cards --></div><footer>内容仅供参考，不构成医疗或法律意见</footer></div>
+<script>
+/* 链接形式：?d=202612090730（前 8 位是日期，后面是推送时间，可省略） */
+(function(){
+  var q=(new URLSearchParams(location.search)).get('d');
+  var m=q&&q.match(/^(\\d{4})(\\d{2})(\\d{2})/);
+  if(!m)return;
+  var iso=m[1]+'-'+m[2]+'-'+m[3];
+  fetch('daily/'+iso+'.html',{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw 0;return r.text();
+  }).then(function(t){
+    var doc=new DOMParser().parseFromString(t,'text/html');
+    var st=doc.head.querySelectorAll('style');
+    for(var i=0;i<st.length;i++){var s=document.createElement('style');s.textContent=st[i].textContent;document.head.appendChild(s);}
+    document.title=doc.title;
+    document.body.innerHTML=doc.body.innerHTML;
+    document.body.className=doc.body.className;
+    window.scrollTo(0,0);
+  }).catch(function(){
+    var n=document.createElement('p');n.className='miss';
+    n.textContent='这一天还没有内容（或链接里的日期不对），下面是最近几天的推送。';
+    var w=document.querySelector('.wrap');if(w)w.prepend(n);
+  });
+})();
+</script></body></html>"""
+
+
+def update_index(out_dir, date, day_idx, title, theme_id, log):
+    p = out_dir / "index.html"
+    q = date.strftime("%Y%m%d")
+    card = (f'<a class="card" href="?d={q}">'
+            f'<div class="d">{date.strftime("%m.%d")} {WEEKDAYS[day_idx]}</div>'
+            f'<div class="t">{title}</div><div class="m">阅读全文 →</div></a>')
+    if not p.exists():
+        p.write_text(INDEX_TPL, encoding="utf-8")
     html = p.read_text(encoding="utf-8")
-    # 同一日期只保留一张卡片：先移除旧的（重跑/换选题时不会越叠越多）
-    html = re.sub(r'<a class="card" href="daily/%s\.html">.*?</a>\s*'
-                  % re.escape(date.isoformat()), "", html, flags=re.S)
+    if "location.search" not in html:  # 老版本 index 补上 ?d= 路由器
+        js = INDEX_TPL.split("<script>", 1)[1].split("</script>", 1)[0]
+        html = html.replace("</body>", "<script>" + js + "</script></body>")
     if card in html:
         log("  索引里已有今日卡片，跳过")
         return
     html = html.replace("<!-- daily-cards -->", "<!-- daily-cards -->\n" + card, 1)
+    # 全量去重：同一日期只保留最上面（最新）的一张，历史重复卡片一起清掉
+    seen = set()
+
+    def keep(mm):
+        k = mm.group(1).replace("-", "")
+        if k in seen:
+            return ""
+        seen.add(k)
+        return mm.group(0)
+
+    html = re.sub(r'<a class="card" href="(?:\?d=|daily/)(\d{4}-\d{2}-\d{2}|\d{8})(?:\.html)?">.*?</a>\s*',
+                  keep, html, flags=re.S)
+    # 历史卡片统一改成 ?d= 形式，避免点击后跳到 daily/ 路径
+    html = re.sub(r'href="daily/(\d{4})-(\d{2})-(\d{2})\.html"',
+                  lambda m: f'href="?d={m.group(1)}{m.group(2)}{m.group(3)}"', html)
     p.write_text(html, encoding="utf-8")
 
 
@@ -502,7 +545,7 @@ def main():
         title, md = build_push_text(date, day_idx, data)
         base = os.environ.get("GHPAGES_BASE", "").strip().rstrip("/")
         if base:
-            md += f"\n\n📄 全文：{base}/daily/{date.date().isoformat()}.html"
+            md += f"\n\n📄 点开今天的推送：{base}/?d={date.strftime('%Y%m%d')}0730"
         push(title, md, log)
 
     log("✔ 完成")

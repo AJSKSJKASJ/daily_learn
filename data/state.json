@@ -14,7 +14,8 @@
     "self-wrist",
     "self-water",
     "self-eye",
-    "self-screen"
+    "self-screen",
+    "self-wall"
   ],
   "safety": [
     "safe-choke",
@@ -25,6 +26,7 @@
   ],
   "weekend": [
     "weekend-sleep",
-    "weekend-clean"
+    "weekend-clean",
+    "weekend-sun"
   ]
 }

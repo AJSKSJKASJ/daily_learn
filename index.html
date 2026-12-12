@@ -10,10 +10,31 @@ box-shadow:0 12px 28px rgba(46,80,132,.14)}.card .d{font-size:11px;letter-spacin
 a{text-decoration:none}footer{text-align:center;color:#8fa0b8;font-size:11px;margin-top:34px;letter-spacing:.1em}</style></head>
 <body><div class="wrap"><h1>工科生自救 · 每日一条</h1><p class="sub">每天一小步，别等身体报警</p>
 <div class="cards" id="cards"><!-- daily-cards -->
-<a class="card" href="daily/2026-12-12.html"><div class="d">12.12 周六</div><div class="t">周末补觉，别超过 1 小时</div><div class="m">阅读全文 →</div></a>
-<a class="card" href="daily/2026-12-11.html"><div class="d">12.11 周五</div><div class="t">周末住店：先拉窗帘关灯扫红点</div><div class="m">阅读全文 →</div></a>
-<a class="card" href="daily/2026-12-10.html"><div class="d">12.10 周四</div><div class="t">灭火器：提拔握压，别对火苗根部上方喷</div><div class="m">阅读全文 →</div></a>
-<a class="card" href="daily/2026-12-09.html"><div class="d">12.09 周三</div><div class="t">阴干衣服：毛巾卷 + 风扇</div><div class="m">阅读全文 →</div></a>
-<a class="card" href="daily/2026-12-09.html"><div class="d">12.09 周三</div><div class="t">水壶水垢：白醋泡一夜</div><div class="m">阅读全文 →</div></a>
-<a class="card" href="daily/2026-12-09.html"><div class="d">12.09 周三</div><div class="t">鞋臭：小苏打 + 报纸</div><div class="m">阅读全文 →</div></a>
-<a class="card" href="daily/2026-12-09.html"><div class="d">12.09 周三</div><div class="t">衣服沾油，先干涂洗洁精</div><div class="m">阅读全文 →</div></a></div><footer>内容仅供参考，不构成医疗或法律意见</footer></div></body></html>
+<a class="card" href="?d=20261212"><div class="d">12.12 周六</div><div class="t">30 分钟，把宿舍“复位”</div><div class="m">阅读全文 →</div></a>
+<a class="card" href="?d=20261211"><div class="d">12.11 周五</div><div class="t">周末住店：先拉窗帘关灯扫红点</div><div class="m">阅读全文 →</div></a>
+<a class="card" href="?d=20261210"><div class="d">12.10 周四</div><div class="t">灭火器：提拔握压，别对火苗根部上方喷</div><div class="m">阅读全文 →</div></a>
+<a class="card" href="?d=20261209"><div class="d">12.09 周三</div><div class="t">阴干衣服：毛巾卷 + 风扇</div><div class="m">阅读全文 →</div></a>
+</div><footer>内容仅供参考，不构成医疗或法律意见</footer></div><script>
+/* 链接形式：?d=202612090730（前 8 位是日期，后面是推送时间，可省略） */
+(function(){
+  var q=(new URLSearchParams(location.search)).get('d');
+  var m=q&&q.match(/^(\d{4})(\d{2})(\d{2})/);
+  if(!m)return;
+  var iso=m[1]+'-'+m[2]+'-'+m[3];
+  fetch('daily/'+iso+'.html',{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw 0;return r.text();
+  }).then(function(t){
+    var doc=new DOMParser().parseFromString(t,'text/html');
+    var st=doc.head.querySelectorAll('style');
+    for(var i=0;i<st.length;i++){var s=document.createElement('style');s.textContent=st[i].textContent;document.head.appendChild(s);}
+    document.title=doc.title;
+    document.body.innerHTML=doc.body.innerHTML;
+    document.body.className=doc.body.className;
+    window.scrollTo(0,0);
+  }).catch(function(){
+    var n=document.createElement('p');n.className='miss';
+    n.textContent='这一天还没有内容（或链接里的日期不对），下面是最近几天的推送。';
+    var w=document.querySelector('.wrap');if(w)w.prepend(n);
+  });
+})();
+</script></body></html>

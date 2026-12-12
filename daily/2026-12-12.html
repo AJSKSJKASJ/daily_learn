@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>周末补觉，别超过 1 小时 · 周六</title>
+<style>
+:root{--ink:#22304a;--sub:#5c6f8c;--blue:#3c5f95;--blue2:#2b4470;--glass:rgba(255,255,255,.46);--glassline:rgba(255,255,255,.7)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,Georgia,serif;line-height:1.85;font-size:16.5px;-webkit-font-smoothing:antialiased;background:linear-gradient(150deg,#d9e5f7 0%,#eef3fb 42%,#e3ecf9 68%,#cfe0f6 100%);background-attachment:fixed;min-height:100vh}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+body::before{width:340px;height:340px;left:-110px;top:-90px;background:radial-gradient(circle at 35% 35%,rgba(120,170,235,.75),rgba(120,170,235,0) 70%)}
+body::after{width:420px;height:420px;right:-150px;bottom:-140px;background:radial-gradient(circle at 60% 40%,rgba(150,140,230,.55),rgba(150,140,230,0) 70%)}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:32px 22px 66px}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(60,95,149,.3)}
+.mast{text-align:center;padding:22px 0 4px}
+.mast .kicker{font-family:Georgia,serif;font-size:9.5px;letter-spacing:.5em;color:var(--sub);text-transform:uppercase}
+.mast h1{font-size:clamp(24px,6.4vw,31px);line-height:1.4;letter-spacing:.06em;margin:14px 0 10px;font-weight:800}
+.mast .meta{font-size:12px;color:var(--sub);letter-spacing:.16em}
+.mast .meta b{color:var(--blue);font-weight:700}
+.glass{position:relative;border-radius:30px;padding:26px 24px 22px;background:var(--glass);border:1px solid var(--glassline);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 20px 44px rgba(46,80,132,.18),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -10px 24px rgba(255,255,255,.28)}
+.glass::after{content:"";position:absolute;left:14%;top:7px;width:72%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);filter:blur(4px);pointer-events:none}
+.sec{margin-top:28px}
+.sec .head{display:flex;align-items:center;gap:10px;margin-bottom:13px;padding:0 8px}
+.sec .head .emoji{font-size:20px}
+.sec .head h2{margin:0;font-size:17px;letter-spacing:.08em;font-weight:800;color:var(--blue2)}
+.sec .head .en{margin-left:auto;font-family:Georgia,serif;font-size:9px;letter-spacing:.3em;color:var(--sub);text-transform:uppercase}
+.pheno p{margin:0;font-size:17px;line-height:2;letter-spacing:.02em;text-align:justify}
+.pheno em{font-style:normal;color:var(--blue);font-weight:700;border-bottom:2px solid rgba(60,95,149,.25)}
+.pheno .cnt{margin-top:10px;font-size:10px;letter-spacing:.2em;color:#8394ad;text-align:right}
+.body p{margin:0;font-size:16.5px;line-height:1.95;text-align:justify}
+.body em{font-style:normal;background:linear-gradient(transparent 62%,rgba(150,185,235,.55) 62%);padding:0 2px}
+.sig{margin:12px 0 0;font-size:13px;color:var(--sub);line-height:1.8;border-top:1px dashed rgba(120,150,195,.4);padding-top:10px}
+.humor{margin:16px 0 0;font-size:13.5px;color:var(--sub);font-style:italic;border-left:2px solid rgba(120,150,195,.55);padding-left:12px;line-height:1.75}
+.task{margin-top:46px;background:linear-gradient(135deg,rgba(74,114,171,.92),rgba(43,68,112,.92));border-radius:30px;padding:26px 27px 23px;color:#f4f8ff;border:1px solid rgba(255,255,255,.28);box-shadow:0 22px 44px rgba(40,70,120,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.task .k{font-family:Georgia,serif;font-size:9.5px;letter-spacing:.36em;color:#c9dcf4;text-transform:uppercase}
+.task h3{margin:8px 0 10px;font-size:18.5px;letter-spacing:.08em;font-weight:800}
+.task p{margin:0;font-size:15px;line-height:1.9;color:#e4eefb}
+.srcs{margin-top:26px}
+.srcs .k{font-family:Georgia,serif;font-size:9.5px;letter-spacing:.32em;color:var(--sub);text-transform:uppercase;margin:0 0 6px 4px}
+.srcs ol{margin:0;padding:0 0 0 18px;font-size:12px;color:#55688a;line-height:1.85}
+.srcs ol li{margin-bottom:3px}
+.dis{margin:16px 0 0;font-size:11px;color:#7d8ea6;line-height:1.75;letter-spacing:.02em}
+.dis em{font-style:normal;color:#a9513c;font-weight:600}
+.foot{margin-top:28px;text-align:center;font-family:Georgia,serif;font-size:9px;letter-spacing:.34em;color:#98a8bf;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+<div class="kicker">GONGKE · SATURDAY</div>
+<h1>周末补觉，别超过 1 小时</h1>
+<div class="meta">2026.12.12 · <b>周六</b></div>
+</header>
+<section class="sec">
+<div class="head"><span class="emoji">🌿</span><h2>生活微调</h2><span class="en">RESET</span></div>
+<div class="glass body">
+<p>周末比平时晚起 1 小时以内，身体还能接受；睡到中午，生物钟直接错位，周一更累。想补，就中午补 20 分钟。</p>
+
+</div>
+</section>
+<section class="sec">
+<div class="head"><span class="emoji">🩺</span><h2>工科生自救</h2><span class="en">RESET</span></div>
+<div class="glass">
+<p class="body">盯屏时眨眼次数会掉一半。刻意做“慢眨”：轻闭 2 秒再睁开，连做 10 次；宿舍太干就摆杯水或开加湿。</p>
+<p class="humor">眼睛不是沙漠，但你的屏幕确实在抽干它。</p>
+</div>
+</section>
+<section class="task">
+<div class="k">TODAY'S MICRO TASK · 1 MIN</div>
+<h3>✅ 今日微任务</h3>
+<p>① 做 10 次慢眨，再给桌面放一杯水。 ② 定个“只多睡 1 小时”的闹钟。</p>
+</section>
+<section class="srcs">
+<div class="k">SOURCES</div>
+<ol><li>中国居民膳食指南（2022）：<a href="https://dg.cnsoc.org/" target="_blank" rel="noreferrer">https://dg.cnsoc.org/</a></li><li>中国睡眠研究会·睡眠科普：<a href="https://www.psycn.org/" target="_blank" rel="noreferrer">https://www.psycn.org/</a></li></ol>
+<p class="dis">*仅作日常参考，紧急情况请直接拨打 120/110*<br></p>
+</section>
+<div class="foot">GONGKE DAILY · SATURDAY</div>
+</div>
+</body>
+</html>

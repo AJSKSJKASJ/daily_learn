@@ -12,7 +12,8 @@
     "self-night",
     "self-neck",
     "self-wrist",
-    "self-water"
+    "self-water",
+    "self-eye"
   ],
   "safety": [
     "safe-choke",
@@ -20,5 +21,8 @@
   ],
   "friday": [
     "friday-hotel"
+  ],
+  "weekend": [
+    "weekend-sleep"
   ]
 }

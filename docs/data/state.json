@@ -15,7 +15,8 @@
     "self-water",
     "self-eye",
     "self-screen",
-    "self-wall"
+    "self-wall",
+    "self-bag"
   ],
   "safety": [
     "safe-choke",
@@ -28,5 +29,8 @@
     "weekend-sleep",
     "weekend-clean",
     "weekend-sun"
+  ],
+  "bang": [
+    "bang-loan"
   ]
 }

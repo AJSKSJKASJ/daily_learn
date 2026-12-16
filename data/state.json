@@ -7,11 +7,13 @@
     "hack-keyboard"
   ],
   "self": [
-    "self-posture"
+    "self-posture",
+    "self-20-20"
   ],
   "safety": [
     "safe-choke",
-    "safe-extinguisher"
+    "safe-extinguisher",
+    "safe-hotel"
   ],
   "friday": [
     "friday-hotel"

@@ -3,21 +3,11 @@
     "hack-oil",
     "hack-shoes",
     "hack-scale",
-    "hack-dry"
+    "hack-dry",
+    "hack-keyboard"
   ],
   "self": [
-    "self-posture",
-    "self-20-20",
-    "self-stand",
-    "self-night",
-    "self-neck",
-    "self-wrist",
-    "self-water",
-    "self-eye",
-    "self-screen",
-    "self-wall",
-    "self-bag",
-    "self-nap"
+    "self-posture"
   ],
   "safety": [
     "safe-choke",

@@ -12,7 +12,8 @@
     "self-stand",
     "self-night",
     "self-neck",
-    "self-wrist"
+    "self-wrist",
+    "self-water"
   ],
   "safety": [
     "safe-choke",
@@ -34,7 +35,8 @@
     "bang-brush"
   ],
   "health": [
-    "health-plate"
+    "health-plate",
+    "health-breakfast"
   ],
   "why": [
     "why-broken-window"

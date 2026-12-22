@@ -4,7 +4,8 @@
     "hack-shoes",
     "hack-scale",
     "hack-dry",
-    "hack-keyboard"
+    "hack-keyboard",
+    "hack-socks"
   ],
   "self": [
     "self-posture",
@@ -13,7 +14,8 @@
     "self-night",
     "self-neck",
     "self-wrist",
-    "self-water"
+    "self-water",
+    "self-eye"
   ],
   "safety": [
     "safe-choke",

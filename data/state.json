@@ -15,12 +15,14 @@
     "self-neck",
     "self-wrist",
     "self-water",
-    "self-eye"
+    "self-eye",
+    "self-screen"
   ],
   "safety": [
     "safe-choke",
     "safe-extinguisher",
-    "safe-hotel"
+    "safe-hotel",
+    "safe-fire"
   ],
   "friday": [
     "friday-hotel",

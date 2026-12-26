@@ -18,7 +18,8 @@
     "self-eye",
     "self-screen",
     "self-wall",
-    "self-bag"
+    "self-bag",
+    "self-nap"
   ],
   "safety": [
     "safe-choke",
@@ -47,6 +48,7 @@
     "health-breakfast"
   ],
   "why": [
-    "why-broken-window"
+    "why-broken-window",
+    "why-zeigarnik"
   ]
 }

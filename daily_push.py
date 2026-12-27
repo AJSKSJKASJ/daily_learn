@@ -21,6 +21,13 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+# Windows 本地预览时控制台默认 GBK，打印 ▶/emoji 会 UnicodeEncodeError；云端 Linux 不受影响。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 ROOT = pathlib.Path(__file__).resolve().parent
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -62,10 +69,13 @@ CAT_SRC = {
 
 # 事实闸门：正文里出现的数字必须登记在案，防止“编数字”。
 FACTS = {
-    "1": "1 分钟级微任务", "2": "2–3 分钟", "3": "3 分钟/小组", "5": "5 次/5 分钟",
-    "6": "6 米", "7": "7 小时", "8": "8 小时", "10": "10 分钟", "15": "15 分钟",
-    "20": "20 分钟", "30": "30 分钟", "45": "45 分钟", "60": "60 分钟",
-    "90": "90 度", "110": "110 报警", "120": "120 急救", "150": "150 分钟/周",
+    "1": "1 分钟级微任务", "2": "2–3 分钟", "3": "3 分钟/小组/3C 认证",
+    "4": "4 秒吸气（延长呼气的放松呼吸）", "5": "5 次/5 分钟/5 轮", "6": "6 米/6 秒呼气",
+    "7": "7 小时/停药后 7 天", "8": "8 小时", "10": "10 分钟", "15": "15 分钟",
+    "20": "20 分钟/20 次/20 秒", "25": "每天添加糖最好不超过 25 克", "30": "30 分钟/30 秒",
+    "45": "45 分钟", "50": "每天添加糖不超过 50 克", "60": "60 分钟/音量 60%",
+    "84": "84 消毒液（不可与洁厕灵混用）", "90": "90 度", "110": "110 报警",
+    "119": "119 火警/救援", "120": "120 急救/中风“120”口诀", "150": "150 分钟/周",
     "300": "300ml 奶", "500": "500ml 水", "799": "国务院令第 799 号",
     "9600": "9600 步", "96110": "反诈专线 96110",
 }
@@ -170,7 +180,10 @@ def load_state(out_dir):
     return {}
 
 
-def pick(pool_name, topics, state, keep=10):
+def pick(pool_name, topics, state, keep=None):
+    # 按 topics.json 的顺序整个池子轮一遍再从头开始（keep 传 None 时记住全部已抽过的）。
+    # 注意：keep 必须 >= 池子长度，否则被挤掉的旧 id 会永远排在 fresh 最前面，
+    # 后面的新选题就永远轮不到。
     pool = topics[pool_name]
     used = state.get(pool_name, [])
     fresh = [t for t in pool if t["id"] not in used]
@@ -178,7 +191,10 @@ def pick(pool_name, topics, state, keep=10):
         used = []
         fresh = pool
     choice = fresh[0]
-    state[pool_name] = (used + [choice["id"]])[-keep:]
+    used = used + [choice["id"]]
+    if keep is not None:
+        used = used[-keep:]
+    state[pool_name] = used
     return choice
 
 
@@ -196,7 +212,7 @@ def compose(day_idx, topics, state, offline, log):
     cat = CAT_POOL[day_idx]
     theme = pick(cat, topics, state)
     check_facts(theme)
-    self_theme = pick("self", topics, state, keep=14)
+    self_theme = pick("self", topics, state)
     check_facts(self_theme)
 
     signal = ""

@@ -20,7 +20,8 @@
     "self-wall",
     "self-bag",
     "self-nap",
-    "self-ankle"
+    "self-ankle",
+    "self-chest"
   ],
   "safety": [
     "safe-choke",
@@ -42,7 +43,8 @@
   ],
   "bang": [
     "bang-loan",
-    "bang-brush"
+    "bang-brush",
+    "bang-secondhand"
   ],
   "health": [
     "health-plate",

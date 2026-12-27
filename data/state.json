@@ -19,7 +19,8 @@
     "self-screen",
     "self-wall",
     "self-bag",
-    "self-nap"
+    "self-nap",
+    "self-ankle"
   ],
   "safety": [
     "safe-choke",
@@ -49,6 +50,7 @@
   ],
   "why": [
     "why-broken-window",
-    "why-zeigarnik"
+    "why-zeigarnik",
+    "why-bystander"
   ]
 }

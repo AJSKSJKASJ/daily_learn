@@ -5,7 +5,8 @@
     "hack-scale",
     "hack-dry",
     "hack-keyboard",
-    "hack-socks"
+    "hack-socks",
+    "hack-fridge"
   ],
   "self": [
     "self-posture",
@@ -22,7 +23,8 @@
     "self-nap",
     "self-ankle",
     "self-chest",
-    "self-jaw"
+    "self-jaw",
+    "self-monitor"
   ],
   "safety": [
     "safe-choke",

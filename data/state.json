@@ -24,13 +24,15 @@
     "self-ankle",
     "self-chest",
     "self-jaw",
-    "self-monitor"
+    "self-monitor",
+    "self-morning"
   ],
   "safety": [
     "safe-choke",
     "safe-extinguisher",
     "safe-hotel",
-    "safe-fire"
+    "safe-fire",
+    "safe-ebike"
   ],
   "friday": [
     "friday-hotel",

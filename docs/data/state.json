@@ -25,7 +25,8 @@
     "self-chest",
     "self-jaw",
     "self-monitor",
-    "self-morning"
+    "self-morning",
+    "self-breathe"
   ],
   "safety": [
     "safe-choke",
@@ -37,7 +38,8 @@
   "friday": [
     "friday-hotel",
     "friday-dinner",
-    "friday-parttime"
+    "friday-parttime",
+    "friday-ride"
   ],
   "weekend": [
     "weekend-sleep",
